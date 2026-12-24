@@ -6,7 +6,7 @@ Scripts that tag AnKing Step Deck notes by JHU SOM lecture and publish the tags 
 |---|---|---|
 | `nss/nss_m1_anki_tags.py` | NSS Module 1 (Neuroanatomy) | 26 lecture tags, 503 unique notes |
 
-Tag format: `AnkiHub_Optional::JHU_XF_Claude::M1::<NN_Lecture_Name>`
+Tag format: `AnkiHub_Optional::JHU_XF_Claude::M1::OSFM::NSS::<NN_Lecture_Name>`
 
 ## 1. Match lectures to notes (AnkiHub web)
 
@@ -25,7 +25,7 @@ The `data` block holds one line per lecture:
 
     01_Neuroanatomy_Overview:1484101545128,1481771477657,...
 
-For a new module, copy the script, replace the `data` lines and change `M1` in the tag string.
+For a new module, copy the script, replace the `data` lines and change `PREFIX` to match the course. The script also removes the earlier flat `M1::<lecture>` tags and clears unused tags.
 
 ## 3. Create the tag group (once)
 
@@ -62,3 +62,10 @@ AnkiHub web: My decks > Optional tags > JHU_XF_Claude. The list shows 10 notes p
 - `08_Synaptic_Plasticity` (1), `17_Hippocampus_Amygdala` (2) and `04_Microglia` (3) are probably incomplete.
 - Labs and Modules 2-4 are not tagged.
 - Restoring an Anki backup only affects the local collection, not tags already submitted to AnkiHub. Removing submitted tags has not been tried.
+
+## Share the tags
+
+Others don't need the script. Send them the group link and have them subscribe, then sync Anki:
+https://app.ankihub.net/deck_extensions/1002/details/
+
+They need an AnkiHub account and the AnKing Step Deck. Not yet tested from a second account.

@@ -29,10 +29,15 @@ data = """
 27_Corticospinal_Tract:1480389641277,1480876167497,1480874782767,1480386317587,1480389638460,1480389669820,1480389673051,1480876370094,1480389629812,1480612662717,1481596974952,1481513150417,1480612633897,1480389665227,1481513133224,1480389648940
 """
 
+BASE = "AnkiHub_Optional::JHU_XF_Claude::M1::"
+PREFIX = BASE + "OSFM::NSS::"
+
 for line in data.split():
     name, ids = line.split(":")
     found = list(mw.col.find_notes("nid:" + ids))
-    mw.col.tags.bulk_add(found, "AnkiHub_Optional::JHU_XF_Claude::M1::" + name)
+    mw.col.tags.bulk_remove(found, BASE + name)  # earlier flat layout, if present
+    mw.col.tags.bulk_add(found, PREFIX + name)
     print(name, len(found), "of", len(ids.split(",")))
 
+mw.col.tags.clear_unused_tags()
 mw.reset()
