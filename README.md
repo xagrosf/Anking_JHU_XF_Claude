@@ -69,3 +69,7 @@ Others don't need the script. Send them the group link and have them subscribe, 
 https://app.ankihub.net/deck_extensions/1002/details/
 
 They need an AnkiHub account and the AnKing Step Deck. Not yet tested from a second account.
+
+## Without AnkiHub
+
+See [SETUP_WITH_CLAUDE.md](SETUP_WITH_CLAUDE.md), which uses `nss/nss_m1_tags_no_ankihub.py`.
