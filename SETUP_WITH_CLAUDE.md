@@ -1,42 +1,46 @@
-# Add the NSS Module 1 lecture tags (no AnkiHub needed)
+# Add the lecture tags without AnkiHub
 
-For anyone who already has the AnKing Step Deck in Anki desktop.
+For anyone who has the AnKing Step Deck in Anki desktop **and does not sync it with AnkiHub**.
+
+> **If you subscribe to the deck on AnkiHub, do not run these scripts.** A later AnkiHub sync can remove the tags. Subscribe to the [tag group](https://app.ankihub.net/deck_extensions/1002/details/) instead.
+
+## Scripts
+
+| Class | Script | Expected TOTAL |
+|---|---|---|
+| NSS Module 1 | `M1/OSFM/NSS/nss_module1_tags_no_ankihub.py` | 662 (503 unique notes) |
 
 ## For you
 
-Download `nss/nss_m1_tags_no_ankihub.py` to your Downloads folder, then tell Claude:
+Download the script you want to your Downloads folder, then tell Claude:
 
-> Follow SETUP_WITH_CLAUDE.md from https://github.com/xagrosf/Anking_JHU_XF_Claude to add the lecture tags to my AnKing deck.
-
-Or do the steps below yourself.
+> Follow SETUP_WITH_CLAUDE.md from https://github.com/xagrosf/Anking_JHU_XF_Claude to add the NSS Module 1 lecture tags to my AnKing deck.
 
 ## For Claude
 
-Goal: add tags `JHU_XF_Claude::M1::OSFM::NSS::<lecture>` to the user's existing AnKing notes.
+Goal: add `JHU_XF_Claude::...` lecture tags to the user's existing notes.
 
 Rules:
-- Read the script before running it, and tell the user what it does.
-- Only add tags. Do not edit, delete, suspend or reschedule cards.
-- Ask the user before changing their collection.
-- Do not sign in to, subscribe to or submit anything on AnkiHub.
-- If you cannot control their computer, walk them through the steps instead.
+- First ask whether they sync the deck with AnkiHub. If yes, stop and point them to the tag group.
+- Read the script before running it and tell the user what it does.
+- It changes tags only (adds lecture tags, and removes this project's older flat ones). Never edit, delete, suspend or reschedule cards.
+- Ask before changing their collection. Do not use AnkiHub.
+- If you cannot control their computer, walk them through the steps.
 
 Steps:
 1. In Anki, File > Create Backup.
 2. Open the debug console: Cmd+Shift+; (Mac) or Ctrl+Shift+; (Windows).
-3. Run, with the real path to the downloaded script:
+3. Run, with the real path:
 
-       exec(open('/Users/NAME/Downloads/nss_m1_tags_no_ankihub.py', encoding='utf-8').read())
+       exec(open('/Users/NAME/Downloads/nss_module1_tags_no_ankihub.py', encoding='utf-8').read())
 
    Press Cmd+Return (Mac) or Ctrl+Return (Windows).
-4. Read the output. Each line is `<lecture> <found> of <listed>`, then a TOTAL out of 662 (a note can count under several lectures; 503 unique notes).
+4. Read the output: each line is `<lecture> <found> of <listed>`, then TOTAL.
    - All or nearly all found: done.
    - Many missing: their deck is a different version. Report which lectures are short.
-   - TOTAL 0: note IDs don't match this deck. Stop; nothing was tagged.
+   - `NOTHING CHANGED`: note IDs don't match this deck.
 5. Browse > Tags > JHU_XF_Claude to check.
 
-To undo: in Browse, right-click the `JHU_XF_Claude` tag in the sidebar and delete it.
+To undo: in Browse's sidebar, delete the `JHU_XF_Claude` tag.
 
-## Caveats
-
-Matches were made automatically with AnkiHub Smart Search and not hand-reviewed. The brainstem / cranial nerves set is very broad, and a few lectures have only 1-3 notes. Tested on an AnkiHub-synced deck only, not on other copies.
+Tested against a stand-in for Anki, not on a non-AnkiHub copy of the deck.
